@@ -9,6 +9,7 @@ import Marquee from '../components/Marquee.astro';
 import SignatureDishes from '../components/SignatureDishes.astro';
 import Gallery from '../components/Gallery.astro';
 import Visit from '../components/Visit.astro';
+import Divider from '../components/Divider.astro';
 import Footer from '../components/Footer.astro';
 import StickyMobileCta from '../components/StickyMobileCta.astro';
 ---
@@ -19,10 +20,19 @@ import StickyMobileCta from '../components/StickyMobileCta.astro';
   <main>
     <Hero />
     <Stats />
+    <div class="bone-warm">
+      <Divider variant="light" label="Heritage" glyph="✦" />
+    </div>
     <Story />
     <Marquee />
     <SignatureDishes />
+    <div class="bg-[var(--color-ink)]">
+      <Divider variant="dark" label="Through the Day" glyph="✦" />
+    </div>
     <Gallery />
+    <div class="bone-soft-warm">
+      <Divider variant="light" label="Find Us" glyph="✦" />
+    </div>
     <Visit />
   </main>
   <Footer />

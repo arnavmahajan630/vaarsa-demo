@@ -1,0 +1,41 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  glyph?: string;
+  label?: string;
+}
+const { variant = 'light', glyph = '✦', label } = Astro.props;
+const stroke = variant === 'dark' ? 'var(--color-brass-soft)' : 'var(--color-brass)';
+const text = variant === 'dark' ? 'var(--color-brass-soft)' : 'var(--color-brass)';
+const labelColor = variant === 'dark' ? 'rgba(244,236,216,0.6)' : 'rgba(26,18,11,0.55)';
+---
+
+<div class="relative w-full flex items-center justify-center py-10 md:py-14 px-6 md:px-10">
+  <div class="flex items-center gap-5 md:gap-7 max-w-3xl w-full">
+    <!-- Left ornamental line -->
+    <svg class="flex-1 h-3 md:h-4 opacity-90" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="8" x2="320" y2="8" stroke={stroke} stroke-width="0.6" stroke-opacity="0.35" />
+      <line x1="200" y1="8" x2="380" y2="8" stroke={stroke} stroke-width="0.6" stroke-opacity="0.65" />
+      <circle cx="380" cy="8" r="1.6" fill={stroke} fill-opacity="0.8" />
+      <circle cx="360" cy="8" r="1" fill={stroke} fill-opacity="0.5" />
+      <circle cx="340" cy="8" r="0.7" fill={stroke} fill-opacity="0.3" />
+    </svg>
+
+    <!-- Center glyph block -->
+    <div class="flex flex-col items-center gap-1.5 shrink-0">
+      <span class="text-base md:text-lg leading-none" style={`color:${text}`}>{glyph}</span>
+      {label && (
+        <span class="text-[9px] md:text-[10px] tracking-[0.5em] uppercase" style={`color:${labelColor}`}>{label}</span>
+      )}
+    </div>
+
+    <!-- Right ornamental line (mirrored) -->
+    <svg class="flex-1 h-3 md:h-4 opacity-90" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="80" y1="8" x2="400" y2="8" stroke={stroke} stroke-width="0.6" stroke-opacity="0.35" />
+      <line x1="20" y1="8" x2="200" y2="8" stroke={stroke} stroke-width="0.6" stroke-opacity="0.65" />
+      <circle cx="20" cy="8" r="1.6" fill={stroke} fill-opacity="0.8" />
+      <circle cx="40" cy="8" r="1" fill={stroke} fill-opacity="0.5" />
+      <circle cx="60" cy="8" r="0.7" fill={stroke} fill-opacity="0.3" />
+    </svg>
+  </div>
+</div>

@@ -57,6 +57,102 @@
 
   .hairline-top    { box-shadow: inset 0 1px 0 rgba(26,18,11,0.12); }
   .hairline-bottom { box-shadow: inset 0 -1px 0 rgba(26,18,11,0.12); }
+
+  /* Premium image frame with brass corner ticks */
+  .image-frame {
+    position: relative;
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(176,141,58,0.06), rgba(176,141,58,0.02));
+    box-shadow:
+      inset 0 0 0 1px rgba(176,141,58,0.28),
+      0 0 0 1px rgba(26,18,11,0.04);
+  }
+  .image-frame::before,
+  .image-frame::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    border: 1px solid rgba(176,141,58,0.18);
+  }
+  .image-frame::after {
+    inset: -10px;
+    border-color: rgba(176,141,58,0.08);
+  }
+  .image-frame > .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .image-frame > .corner::before,
+  .image-frame > .corner::after {
+    content: '';
+    position: absolute;
+    background: var(--color-brass);
+  }
+  .image-frame > .corner::before { width: 14px; height: 1px; }
+  .image-frame > .corner::after  { width: 1px; height: 14px; }
+  .image-frame > .corner.tl { top: -1px;    left: -1px;    }
+  .image-frame > .corner.tr { top: -1px;    right: -1px;   }
+  .image-frame > .corner.tr::before { right: 0; }
+  .image-frame > .corner.tr::after  { right: 0; }
+  .image-frame > .corner.bl { bottom: -1px; left: -1px;    }
+  .image-frame > .corner.bl::before { bottom: 0; }
+  .image-frame > .corner.bl::after  { bottom: 0; }
+  .image-frame > .corner.br { bottom: -1px; right: -1px;   }
+  .image-frame > .corner.br::before { bottom: 0; right: 0; }
+  .image-frame > .corner.br::after  { bottom: 0; right: 0; }
+
+  /* Dark variant for ink-bg sections */
+  .image-frame-dark {
+    background: linear-gradient(180deg, rgba(212,182,106,0.10), rgba(212,182,106,0.03));
+    box-shadow:
+      inset 0 0 0 1px rgba(212,182,106,0.30),
+      0 0 0 1px rgba(244,236,216,0.05);
+  }
+  .image-frame-dark::before { border-color: rgba(212,182,106,0.22); }
+  .image-frame-dark::after  { border-color: rgba(212,182,106,0.10); }
+  .image-frame-dark > .corner::before,
+  .image-frame-dark > .corner::after { background: var(--color-brass-soft); }
+
+  /* Ledger lines — subtle horizontal rules on bone bg, like an old menu card */
+  .ledger-lines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 47px,
+      rgba(26,18,11,0.05) 47px,
+      rgba(26,18,11,0.05) 48px
+    );
+  }
+
+  /* Subtle vertical column rules — for bone sections */
+  .column-rules {
+    background-image:
+      linear-gradient(90deg, rgba(176,141,58,0.10) 1px, transparent 1px);
+    background-size: 25% 100%;
+    background-position: 12.5% 0;
+  }
+
+  /* Warm bone gradient — adds depth to flat bone areas */
+  .bone-warm {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(176,141,58,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 100%, rgba(168,58,31,0.06) 0%, transparent 50%),
+      var(--color-bone);
+  }
+  .bone-soft-warm {
+    background:
+      radial-gradient(ellipse at 80% 0%, rgba(176,141,58,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgba(90,109,74,0.05) 0%, transparent 55%),
+      var(--color-bone-soft);
+  }
+
+  /* Faint Maharashtrian motif border — wavy hairline */
+  .wave-border-top    { border-top: 1px solid; border-image: linear-gradient(90deg, transparent, var(--color-brass) 50%, transparent) 1; }
+  .wave-border-bottom { border-bottom: 1px solid; border-image: linear-gradient(90deg, transparent, var(--color-brass) 50%, transparent) 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

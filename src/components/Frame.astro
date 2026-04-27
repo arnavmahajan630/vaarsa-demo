@@ -1,0 +1,16 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  className?: string;
+}
+const { variant = 'light', className = '' } = Astro.props;
+const cls = variant === 'dark' ? 'image-frame image-frame-dark' : 'image-frame';
+---
+
+<div class={`${cls} ${className}`}>
+  <span class="corner tl"></span>
+  <span class="corner tr"></span>
+  <span class="corner bl"></span>
+  <span class="corner br"></span>
+  <slot />
+</div>
