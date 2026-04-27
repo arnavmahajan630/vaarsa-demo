@@ -1,0 +1,24 @@
+---
+const phrases = [
+  'चव पिढ्यान पिढ्यांची',
+  'A taste, passed down generations',
+  'Lalbaug · Mumbai',
+  'Heritage Maharashtrian',
+  'Est. वारसा',
+  'Hand cooked. Hand served.',
+];
+const stream = [...phrases, ...phrases, ...phrases]; // repeat for seamless scroll
+---
+
+<section class="relative bg-[var(--color-ink)] text-[var(--color-bone)] py-7 md:py-9 overflow-hidden hairline-top hairline-bottom border-y border-[var(--color-bone)]/10">
+  <div class="marquee-track flex items-center gap-12 md:gap-16 whitespace-nowrap will-change-transform">
+    {stream.map((p, i) => (
+      <div class="flex items-center gap-12 md:gap-16">
+        <span class={`font-display ${i % 2 === 0 ? 'italic' : ''} text-[clamp(1.4rem,3vw,2.4rem)] tracking-tight ${i % 3 === 0 ? 'text-[var(--color-brass-soft)]' : 'text-[var(--color-bone)]'}`}>
+          {p}
+        </span>
+        <span class="text-[var(--color-brass-soft)]/70 text-2xl md:text-3xl">✦</span>
+      </div>
+    ))}
+  </div>
+</section>

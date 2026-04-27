@@ -3,9 +3,12 @@ import { reserveLink, phoneLink, instagramLink, mapsLink } from '../data/dishes'
 ---
 
 <section id="visit" class="relative bg-[var(--color-ink)] text-[var(--color-bone)]">
-  <div class="mx-auto max-w-7xl px-6 md:px-10 pt-24 md:pt-32 pb-12">
-    <span class="block text-[var(--color-brass-soft)] text-[11px] tracking-[0.45em] uppercase mb-4">Visit Us</span>
-    <h2 class="font-display text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] text-balance max-w-3xl">
+  <div class="mx-auto max-w-7xl px-6 md:px-10 pt-28 md:pt-36 pb-12">
+    <span class="inline-flex items-center gap-3 text-[var(--color-brass-soft)] text-[10px] md:text-[11px] tracking-[0.5em] uppercase mb-5">
+      <span class="block h-px w-8 bg-[var(--color-brass-soft)]/40"></span>
+      <span>✦ Visit Us</span>
+    </span>
+    <h2 class="font-display text-[clamp(2.2rem,5.4vw,4.25rem)] leading-[1.04] text-balance max-w-3xl">
       Find us in the lanes of<br/><em class="text-[var(--color-brass-soft)]">old Lalbaug.</em>
     </h2>
   </div>
@@ -29,8 +32,8 @@ import { reserveLink, phoneLink, instagramLink, mapsLink } from '../data/dishes'
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-        <a href={reserveLink} target="_blank" rel="noopener"
-           class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-deep)] text-[var(--color-bone)] text-[12px] tracking-[0.25em] uppercase transition-colors">
+        <a data-magnetic href={reserveLink} target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[var(--color-bone)] hover:bg-[var(--color-brass-soft)] text-[var(--color-ink)] text-[12px] tracking-[0.25em] uppercase transition-colors">
           Reserve via WhatsApp →
         </a>
         <a href={phoneLink}

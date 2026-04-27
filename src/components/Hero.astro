@@ -2,61 +2,78 @@
 import { reserveLink } from '../data/dishes';
 ---
 
-<section id="top" class="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[var(--color-ink)]">
+<section id="top" class="relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-[var(--color-ink)]">
   <video
     id="hero-video"
-    class="absolute inset-0 h-full w-full object-cover opacity-80"
+    class="absolute inset-0 h-full w-full object-cover opacity-85"
     autoplay
     muted
     loop
     playsinline
     preload="metadata"
-    poster="/images/hero-poster.svg"
+    poster="/images/hero-poster.jpg"
   >
     <source src="/video/hero-loop.mp4" type="video/mp4" />
   </video>
 
-  <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-ink)]/40 via-[var(--color-ink)]/45 to-[var(--color-ink)]/85"></div>
-  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(26,18,11,0.55)_100%)]"></div>
+  <!-- Image fallback if no video supplied -->
+  <img
+    src="/images/hero-poster.jpg"
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover -z-10"
+    aria-hidden="true"
+  />
+
+  <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-ink)]/55 via-[var(--color-ink)]/45 to-[var(--color-ink)]/90"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_rgba(26,18,11,0.6)_100%)]"></div>
+
+  <!-- Corner ornaments -->
+  <span class="absolute top-[88px] left-6 md:left-10 text-[var(--color-brass-soft)]/40 text-xs tracking-[0.45em] uppercase hidden md:block">वारसा · 01</span>
+  <span class="absolute top-[88px] right-6 md:right-10 text-[var(--color-brass-soft)]/40 text-xs tracking-[0.45em] uppercase hidden md:block">Lalbaug · MMXXVI</span>
 
   <div id="hero-inner" class="relative h-full w-full flex flex-col items-center justify-center text-center px-6">
-    <span class="block text-[var(--color-brass-soft)]/90 text-[11px] md:text-[12px] tracking-[0.45em] uppercase mb-8 md:mb-10">Est. Lalbaug, Mumbai</span>
+    <span class="flex items-center gap-3 text-[var(--color-brass-soft)]/85 text-[10px] md:text-[11px] tracking-[0.55em] uppercase mb-9 md:mb-12">
+      <span class="block h-px w-8 bg-[var(--color-brass-soft)]/60"></span>
+      <span>Est · Lalbaug · Mumbai</span>
+      <span class="block h-px w-8 bg-[var(--color-brass-soft)]/60"></span>
+    </span>
 
-    <h1 lang="mr" class="font-marathi text-[var(--color-bone)] text-[clamp(2.6rem,9vw,7rem)] leading-[1.05] tracking-tight">
+    <h1 lang="mr" class="font-marathi text-[var(--color-bone)] text-[clamp(2.8rem,10vw,8rem)] leading-[1.02] tracking-tight">
       वारसा
     </h1>
 
-    <p lang="mr" class="font-marathi text-[var(--color-brass-soft)] text-[clamp(0.95rem,2vw,1.5rem)] mt-3 md:mt-4 tracking-wide">
+    <p lang="mr" class="font-marathi text-[var(--color-brass-soft)] text-[clamp(0.95rem,2vw,1.55rem)] mt-3 md:mt-4 tracking-wide">
       चव पिढ्यान पिढ्यांची
     </p>
 
-    <div class="mt-8 md:mt-10 max-w-2xl">
-      <p class="font-display italic text-[var(--color-bone)] text-[clamp(1.1rem,2.4vw,1.85rem)] leading-snug text-balance">
-        A taste, passed down generations.
+    <div class="mt-10 md:mt-12 max-w-2xl">
+      <p class="font-display text-[var(--color-bone)] text-[clamp(1.2rem,2.6vw,2rem)] leading-[1.25] text-balance">
+        A taste, <em class="text-[var(--color-brass-soft)] font-display">passed down</em> generations.
       </p>
-      <p class="mt-4 text-[var(--color-bone)]/75 text-[13px] md:text-[15px] tracking-[0.2em] uppercase">
+      <p class="mt-5 text-[var(--color-bone)]/65 text-[12px] md:text-[13px] tracking-[0.32em] uppercase">
         Maharashtrian heritage kitchen
       </p>
     </div>
 
-    <div class="mt-12 md:mt-14 flex flex-col sm:flex-row items-center gap-4">
+    <div class="mt-14 md:mt-16 flex flex-col sm:flex-row items-center gap-5">
       <a
+        data-magnetic
         href={reserveLink}
         target="_blank"
         rel="noopener"
-        class="group relative inline-flex items-center gap-3 px-8 py-4 bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-deep)] text-[var(--color-bone)] text-[13px] tracking-[0.22em] uppercase transition-colors"
+        class="group relative inline-flex items-center gap-3 px-9 py-4 bg-[var(--color-bone)] text-[var(--color-ink)] hover:bg-[var(--color-brass-soft)] text-[12px] md:text-[13px] tracking-[0.28em] uppercase transition-colors"
       >
-        Reserve a Table
+        <span>Reserve a Table</span>
         <span class="inline-block translate-y-[1px] transition-transform group-hover:translate-x-1">→</span>
       </a>
       <a
         href="#plates"
-        class="text-[var(--color-bone)]/85 hover:text-[var(--color-brass-soft)] text-[13px] tracking-[0.22em] uppercase border-b border-[var(--color-bone)]/30 hover:border-[var(--color-brass-soft)] pb-1 transition"
+        class="text-[var(--color-bone)]/85 hover:text-[var(--color-brass-soft)] text-[12px] md:text-[13px] tracking-[0.28em] uppercase border-b border-[var(--color-bone)]/30 hover:border-[var(--color-brass-soft)] pb-1 transition"
       >View signature plates</a>
     </div>
   </div>
 
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[var(--color-bone)]/60 text-[10px] tracking-[0.4em] uppercase flex flex-col items-center gap-3">
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[var(--color-bone)]/55 text-[10px] tracking-[0.4em] uppercase flex flex-col items-center gap-3">
     <span>Scroll</span>
     <span class="block h-10 w-px bg-[var(--color-bone)]/40 origin-top animate-[scrollLine_2.4s_ease-in-out_infinite]"></span>
   </div>
@@ -74,7 +91,7 @@ import { reserveLink } from '../data/dishes';
 <script>
   const v = document.getElementById('hero-video') as HTMLVideoElement | null;
   if (v) {
-    v.play?.().catch(() => { /* autoplay blocked → poster shows */ });
+    v.play?.().catch(() => {});
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.isIntersecting) v.play?.().catch(() => {});

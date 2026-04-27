@@ -1,0 +1,104 @@
+---
+// Brand-reveal loader. Hides itself after ~2.2s.
+// Plays once per session (sessionStorage gate).
+---
+
+<div id="loader" class="fixed inset-0 z-[100] bg-[var(--color-ink)] flex items-center justify-center overflow-hidden">
+  <!-- Curtain panels (pull apart on exit) -->
+  <div id="loader-curtain-l" class="absolute top-0 left-0 h-full w-1/2 bg-[var(--color-ink)] origin-left"></div>
+  <div id="loader-curtain-r" class="absolute top-0 right-0 h-full w-1/2 bg-[var(--color-ink)] origin-right"></div>
+
+  <!-- Brand mark -->
+  <div id="loader-content" class="relative z-10 flex flex-col items-center text-center px-6">
+    <span id="loader-eyebrow" class="block text-[var(--color-brass-soft)]/70 text-[10px] tracking-[0.6em] uppercase mb-7 opacity-0">Est · Lalbaug · Mumbai</span>
+
+    <!-- Devanagari mark drawn with stroke animation -->
+    <svg id="loader-mark" viewBox="0 0 600 200" class="w-[min(74vw,540px)] h-auto" aria-hidden="true">
+      <text x="300" y="148"
+            text-anchor="middle"
+            font-family="'Tiro Devanagari Marathi', serif"
+            font-size="160"
+            fill="none"
+            stroke="#f4ecd8"
+            stroke-width="1.2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            class="loader-mark-text">वारसा</text>
+    </svg>
+
+    <!-- ✦ Ornament + tagline -->
+    <div id="loader-tag" class="mt-6 flex items-center gap-4 opacity-0">
+      <span class="block h-px w-10 bg-[var(--color-brass-soft)]/50"></span>
+      <span class="text-[var(--color-brass-soft)] text-base">✦</span>
+      <span class="font-display italic text-[var(--color-bone)]/85 text-[15px] md:text-[17px] tracking-wide">A taste, passed down generations</span>
+      <span class="text-[var(--color-brass-soft)] text-base">✦</span>
+      <span class="block h-px w-10 bg-[var(--color-brass-soft)]/50"></span>
+    </div>
+
+    <!-- Counter -->
+    <div id="loader-counter" class="absolute -bottom-24 left-1/2 -translate-x-1/2 font-display text-[var(--color-bone)]/40 text-sm tracking-[0.4em]">
+      <span id="loader-pct">00</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .loader-mark-text {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const loader = document.getElementById('loader');
+  if (loader) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Lock scroll while loader is up
+    document.documentElement.classList.add('overflow-hidden', 'h-screen');
+    document.body.classList.add('overflow-hidden');
+
+    const finish = () => {
+      document.documentElement.classList.remove('overflow-hidden', 'h-screen');
+      document.body.classList.remove('overflow-hidden');
+      loader.remove();
+      window.dispatchEvent(new Event('vaarsa:loaded'));
+    };
+
+    if (reduced) {
+      setTimeout(finish, 200);
+    } else {
+      const pctEl = document.getElementById('loader-pct');
+      const counter = { v: 0 };
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: finish });
+
+      tl.to('.loader-mark-text', {
+        strokeDashoffset: 0,
+        duration: 1.6,
+        ease: 'power2.inOut',
+      }, 0)
+        .to('.loader-mark-text', {
+          fill: '#f4ecd8',
+          duration: 0.6,
+          ease: 'power2.out',
+        }, 1.4)
+        .to(counter, {
+          v: 100,
+          duration: 1.7,
+          ease: 'power2.out',
+          onUpdate: () => {
+            if (pctEl) pctEl.textContent = String(Math.round(counter.v)).padStart(2, '0');
+          },
+        }, 0)
+        .to('#loader-eyebrow', { opacity: 1, y: 0, duration: 0.6 }, 0.3)
+        .fromTo('#loader-tag', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 1.5)
+        .to({}, { duration: 0.35 })
+        .to('#loader-content', { opacity: 0, y: -20, duration: 0.55, ease: 'power2.in' }, '+=0.05')
+        .to('#loader-curtain-l', { xPercent: -100, duration: 0.95, ease: 'power4.inOut' }, '-=0.3')
+        .to('#loader-curtain-r', { xPercent: 100, duration: 0.95, ease: 'power4.inOut' }, '<');
+    }
+  }
+</script>

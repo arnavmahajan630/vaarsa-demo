@@ -1,9 +1,50 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (!reduced) {
+// Wait for loader to finish before instantiating ScrollTriggers / Lenis,
+// so layout measurements happen on the unlocked body.
+const start = () => {
+  if (!reduced) initSmoothScroll();
+  initAnimations();
+};
+
+if (document.getElementById('loader')) {
+  window.addEventListener('vaarsa:loaded', start, { once: true });
+} else {
+  start();
+}
+
+function initSmoothScroll() {
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    touchMultiplier: 1.4,
+  });
+
+  // Bridge Lenis ↔ ScrollTrigger
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // Anchor links use Lenis for buttery-smooth jumps
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target as HTMLElement, { offset: -20, duration: 1.2 });
+    });
+  });
+}
+
+function initAnimations() {
+  if (reduced) return;
   gsap.registerPlugin(ScrollTrigger);
 
   // Hero parallax + fade
@@ -23,7 +64,7 @@ if (!reduced) {
     });
   }
 
-  // Story panels: gentle reveal on scroll
+  // Story panels: image scrub + copy stagger
   document.querySelectorAll<HTMLElement>('.story-panel').forEach((panel) => {
     const img = panel.querySelector<HTMLElement>('.story-img');
     const copy = panel.querySelector<HTMLElement>('.story-copy');
@@ -31,7 +72,7 @@ if (!reduced) {
     if (img) {
       gsap.fromTo(
         img,
-        { scale: 1.12, yPercent: 4 },
+        { scale: 1.18, yPercent: 4 },
         {
           scale: 1,
           yPercent: 0,
@@ -48,7 +89,7 @@ if (!reduced) {
 
     if (copy) {
       gsap.from(copy.children, {
-        y: 32,
+        y: 36,
         opacity: 0,
         duration: 1,
         stagger: 0.08,
@@ -78,7 +119,29 @@ if (!reduced) {
     });
   });
 
-  // Signature dishes horizontal pin
+  // Stats strip count-up
+  document.querySelectorAll<HTMLElement>('.stat-num').forEach((el) => {
+    const target = parseFloat(el.dataset.value || '0');
+    const obj = { v: 0 };
+    gsap.to(obj, {
+      v: target,
+      duration: 1.6,
+      ease: 'power2.out',
+      onUpdate: () => {
+        el.textContent =
+          target % 1 === 0
+            ? String(Math.round(obj.v))
+            : obj.v.toFixed(1);
+      },
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        toggleActions: 'play none none reset',
+      },
+    });
+  });
+
+  // Signature dishes horizontal pin (desktop)
   const setupDishes = () => {
     const pin = document.getElementById('dishes-pin');
     const track = document.getElementById('dishes-track');
@@ -86,7 +149,6 @@ if (!reduced) {
 
     if (window.matchMedia('(min-width: 768px)').matches) {
       const distance = () => track.scrollWidth - window.innerWidth + 64;
-
       gsap.to(track, {
         x: () => -distance(),
         ease: 'none',
@@ -110,16 +172,41 @@ if (!reduced) {
   // Gallery tile reveal
   gsap.utils.toArray<HTMLElement>('.gallery-tile').forEach((tile, i) => {
     gsap.from(tile, {
-      y: 40,
+      y: 50,
       opacity: 0,
-      duration: 0.9,
+      duration: 0.95,
       ease: 'power2.out',
-      delay: (i % 4) * 0.05,
+      delay: (i % 4) * 0.06,
       scrollTrigger: {
         trigger: tile,
         start: 'top 88%',
         toggleActions: 'play none none reverse',
       },
+    });
+  });
+
+  // Marquee — infinite horizontal loop
+  document.querySelectorAll<HTMLElement>('.marquee-track').forEach((track) => {
+    const w = track.scrollWidth / 2;
+    gsap.to(track, {
+      x: -w,
+      duration: 28,
+      ease: 'none',
+      repeat: -1,
+    });
+  });
+
+  // Magnetic CTAs
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+    const strength = 0.35;
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * strength;
+      const y = (e.clientY - r.top - r.height / 2) * strength;
+      gsap.to(el, { x, y, duration: 0.4, ease: 'power3.out' });
+    });
+    el.addEventListener('mouseleave', () => {
+      gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
     });
   });
 

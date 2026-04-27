@@ -1,6 +1,6 @@
 ---
 const tiles = Array.from({ length: 12 }, (_, i) => ({
-  src: `/images/gallery-${String(i + 1).padStart(2, '0')}.svg`,
+  src: `/images/gallery-${String(i + 1).padStart(2, '0')}.jpg`,
   alt: `Vaarsa moment ${i + 1}`,
   span: [
     'row-span-2',
@@ -20,11 +20,14 @@ const tiles = Array.from({ length: 12 }, (_, i) => ({
 ---
 
 <section id="gallery" class="relative bg-[var(--color-bone-soft)] paper-grain">
-  <div class="mx-auto max-w-7xl px-6 md:px-10 pt-24 md:pt-32 pb-12">
+  <div class="mx-auto max-w-7xl px-6 md:px-10 pt-28 md:pt-36 pb-12">
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
       <div>
-        <span class="block text-[var(--color-terracotta)] text-[11px] tracking-[0.45em] uppercase mb-4">Through the Day</span>
-        <h2 class="font-display text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] text-[var(--color-ink)] text-balance max-w-2xl">
+        <span class="inline-flex items-center gap-3 text-[var(--color-terracotta)] text-[10px] md:text-[11px] tracking-[0.5em] uppercase mb-5">
+          <span class="block h-px w-8 bg-[var(--color-terracotta)]/40"></span>
+          <span>✦ Through the Day</span>
+        </span>
+        <h2 class="font-display text-[clamp(2.2rem,5.4vw,4.25rem)] leading-[1.04] text-[var(--color-ink)] text-balance max-w-2xl">
           A Tuesday lunch,<br/><em class="text-[var(--color-terracotta)]">a Sunday thali, a quiet kitchen.</em>
         </h2>
       </div>

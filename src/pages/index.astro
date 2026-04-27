@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
 import Story from '../components/Story.astro';
+import Marquee from '../components/Marquee.astro';
 import SignatureDishes from '../components/SignatureDishes.astro';
 import Gallery from '../components/Gallery.astro';
 import Visit from '../components/Visit.astro';
@@ -11,10 +14,13 @@ import StickyMobileCta from '../components/StickyMobileCta.astro';
 ---
 
 <Base>
+  <Loader />
   <Nav />
   <main>
     <Hero />
+    <Stats />
     <Story />
+    <Marquee />
     <SignatureDishes />
     <Gallery />
     <Visit />
