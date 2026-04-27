@@ -1,0 +1,60 @@
+---
+import { reserveLink, phoneLink, instagramLink, mapsLink } from '../data/dishes';
+---
+
+<section id="visit" class="relative bg-[var(--color-ink)] text-[var(--color-bone)]">
+  <div class="mx-auto max-w-7xl px-6 md:px-10 pt-24 md:pt-32 pb-12">
+    <span class="block text-[var(--color-brass-soft)] text-[11px] tracking-[0.45em] uppercase mb-4">Visit Us</span>
+    <h2 class="font-display text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] text-balance max-w-3xl">
+      Find us in the lanes of<br/><em class="text-[var(--color-brass-soft)]">old Lalbaug.</em>
+    </h2>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6 md:px-10 pb-28 md:pb-36 grid md:grid-cols-2 gap-10 md:gap-16">
+    <div class="space-y-8">
+      <div>
+        <p class="text-[var(--color-brass-soft)] text-[11px] tracking-[0.4em] uppercase mb-3">Address</p>
+        <p class="font-display text-[1.35rem] md:text-[1.55rem] leading-snug text-balance">
+          Shop 6–9, Tambawala Building,<br/>Prof Dattaram Lad Marg,<br/>Chinchpokli, Parel — 400012
+        </p>
+        <a href={mapsLink} target="_blank" rel="noopener" class="inline-block mt-3 text-[var(--color-bone)]/70 hover:text-[var(--color-brass-soft)] text-[12px] tracking-[0.25em] uppercase border-b border-[var(--color-bone)]/30 hover:border-[var(--color-brass-soft)] pb-1 transition">Open in Maps →</a>
+      </div>
+
+      <div>
+        <p class="text-[var(--color-brass-soft)] text-[11px] tracking-[0.4em] uppercase mb-3">Hours</p>
+        <p class="font-display text-[1.2rem] md:text-[1.35rem]">
+          12 — 4 PM<span class="text-[var(--color-bone)]/40 mx-3">·</span>8 PM — 12 AM
+        </p>
+        <p class="text-[var(--color-bone)]/55 text-sm mt-1">Open daily</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <a href={reserveLink} target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-deep)] text-[var(--color-bone)] text-[12px] tracking-[0.25em] uppercase transition-colors">
+          Reserve via WhatsApp →
+        </a>
+        <a href={phoneLink}
+           class="inline-flex items-center justify-center gap-2 px-6 py-4 border border-[var(--color-bone)]/40 hover:border-[var(--color-brass-soft)] text-[var(--color-bone)] hover:text-[var(--color-brass-soft)] text-[12px] tracking-[0.25em] uppercase transition-colors">
+          Call the kitchen
+        </a>
+      </div>
+
+      <div class="pt-4 hairline-top">
+        <a href={instagramLink} target="_blank" rel="noopener" class="inline-flex items-center gap-3 mt-6 text-[var(--color-bone)]/75 hover:text-[var(--color-brass-soft)] text-[13px] tracking-[0.2em] uppercase transition">
+          <span>@vaarsalalbaug</span>
+          <span aria-hidden>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="aspect-[4/5] md:aspect-auto md:h-full min-h-[480px] w-full overflow-hidden bg-[var(--color-bone)]/5 ring-1 ring-[var(--color-bone)]/10">
+      <iframe
+        title="Vaarsa on the map"
+        src="https://www.google.com/maps?q=Tambawala+Building+Chinchpokli+Parel+Mumbai&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="h-full w-full grayscale-[0.3] contrast-[0.95] opacity-95"
+      ></iframe>
+    </div>
+  </div>
+</section>

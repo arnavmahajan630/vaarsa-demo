@@ -1,0 +1,41 @@
+---
+import { reserveLink } from '../data/dishes';
+---
+
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="mx-auto max-w-7xl px-6 md:px-10 py-5 flex items-center justify-between">
+    <a href="#top" class="flex items-baseline gap-2 group">
+      <span lang="mr" class="font-marathi text-xl md:text-2xl text-[var(--color-bone)] group-[.solid]:text-[var(--color-ink)] transition-colors">वारसा</span>
+      <span class="hidden sm:inline font-display italic text-sm tracking-wide text-[var(--color-bone)]/80 group-[.solid]:text-[var(--color-ink)]/70 transition-colors">Vaarsa</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 text-[13px] tracking-[0.18em] uppercase text-[var(--color-bone)]/85 [.solid_&]:text-[var(--color-ink)]/80">
+      <a href="#story" class="hover:text-[var(--color-brass-soft)] [.solid_&]:hover:text-[var(--color-terracotta)] transition">Story</a>
+      <a href="#plates" class="hover:text-[var(--color-brass-soft)] [.solid_&]:hover:text-[var(--color-terracotta)] transition">Plates</a>
+      <a href="#gallery" class="hover:text-[var(--color-brass-soft)] [.solid_&]:hover:text-[var(--color-terracotta)] transition">Gallery</a>
+      <a href="#visit" class="hover:text-[var(--color-brass-soft)] [.solid_&]:hover:text-[var(--color-terracotta)] transition">Visit</a>
+    </div>
+
+    <a
+      href={reserveLink}
+      target="_blank"
+      rel="noopener"
+      class="text-[12px] md:text-[13px] tracking-[0.2em] uppercase px-4 md:px-5 py-2.5 border border-[var(--color-bone)]/60 [.solid_&]:border-[var(--color-ink)] text-[var(--color-bone)] [.solid_&]:text-[var(--color-ink)] hover:bg-[var(--color-bone)] hover:text-[var(--color-ink)] [.solid_&]:hover:bg-[var(--color-ink)] [.solid_&]:hover:text-[var(--color-bone)] transition-colors"
+    >Reserve</a>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('nav');
+  if (nav) {
+    const onScroll = () => {
+      if (window.scrollY > 80) {
+        nav.classList.add('solid', 'bg-[var(--color-bone-soft)]/95', 'backdrop-blur-md', 'shadow-[0_1px_0_rgba(26,18,11,0.08)]');
+      } else {
+        nav.classList.remove('solid', 'bg-[var(--color-bone-soft)]/95', 'backdrop-blur-md', 'shadow-[0_1px_0_rgba(26,18,11,0.08)]');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
